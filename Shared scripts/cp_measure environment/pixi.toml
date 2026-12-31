@@ -1,0 +1,39 @@
+# Copyright (C) 2026 University of Rochester
+# Licensed under the GNU General Public License v3.0 or later; see LICENSE.txt.
+#
+# The Python environment the cp_measure measurement runs in, which FluoroMAP
+# builds itself on first use (Shared scripts/CpMeasure.groovy, through Appose
+# and pixi) under <home>/.local/share/appose/fluoromap/cp_measure/. Nothing here
+# is in the install but this file and pixi.lock beside it: every package is
+# downloaded at run time, about 109 MB on Windows.
+#
+# cp_measure 0.4.0 (MIT, Alan F. Munoz 2025) is CellProfiler's measurement code
+# as a Python library. The pins are the versions it was
+# tested with: numpy, scipy and scikit-image at the Nellie environment's pins, so
+# the two environments carry the same scientific stack. centrosome 1.3.4
+# requires pillow below 12, scipy other than 1.11.0, and deprecation, and
+# mahotas must be below 2. Every PyPI file in the lock is a wheel.
+#
+# pixi.lock pins every file by URL and SHA-256, and FluoroMAP installs with
+# PIXI_LOCKED=true, so a lock that no longer matches this file is refused, not
+# re-solved. After changing a pin, solve the lock again here:
+#   pixi lock --manifest-path pixi.toml
+
+[workspace]
+name = "fluoromap-cp-measure"
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+cp_measure = "==0.4.0"
+appose = "==0.12.0"
+numpy = "==2.3.5"
+scipy = "==1.16.3"
+scikit-image = "==0.25.2"
+centrosome = "==1.3.4"
+mahotas = "==1.4.19"
+pillow = "==11.3.0"
+deprecation = "==2.1.0"

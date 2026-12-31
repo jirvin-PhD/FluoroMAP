@@ -1,0 +1,93 @@
+cff-version: 1.2.0
+title: FluoroMAP
+message: >-
+  If you use FluoroMAP in work you publish, please cite it using the
+  metadata in this file.
+type: software
+
+authors:
+  - given-names: Joseph
+    family-names: Irvin
+    affiliation: University of Rochester
+    orcid: https://orcid.org/0009-0005-5943-8167
+
+abstract: >-
+  FluoroMAP is an analysis platform for quantitative fluorescence
+  microscopy, built as ImageJ macros with locally hosted Shiny
+  applications for downstream analysis. It covers channel offset
+  correction, thresholded, Cellpose and hand-drawn region-of-interest selection, and a
+  battery of independent per-cell measurement routines spanning
+  intensity, cell and nuclear morphology, mitochondrial morphology in
+  2D and 3D, puncta count in 2D and 3D, other thresholded structures,
+  dispersion, colocalization, object tracking, FRAP, fluorescence
+  lifetime, and timecourse. The platform is designed so that acquisition and
+  operator variation cannot be silently read as biology: operator
+  judgment passes are blinded by shuffled presentation, detection
+  sensitivity is normalized to per-cell noise rather than to absolute
+  intensity, and every routine records the parameters it ran with
+  alongside its results.
+
+repository-code: https://github.com/jirvin-PhD/FluoroMAP
+
+license: GPL-3.0-or-later
+
+keywords:
+  - fluorescence microscopy
+  - image analysis
+  - ImageJ
+  - Fiji
+  - bioimage analysis
+  - single-cell analysis
+  - mitochondrial morphology
+  - puncta detection
+  - channel registration
+  - reproducibility
+
+# Work FluoroMAP builds on. The flat-field correction in Image processing is
+# the BaSiC method, translated from the BaSiCPy implementation. Channel
+# alignment and drift correction are SHOC image alignment's, its engine copied
+# into Setup: the two are released together and cite each other.
+references:
+  - type: software
+    title: SHOC image alignment
+    authors:
+      - given-names: Joseph
+        family-names: Irvin
+        affiliation: University of Rochester
+        orcid: https://orcid.org/0009-0005-5943-8167
+    version: 1.0.0
+    doi: 10.5281/zenodo.25756899
+    license: GPL-3.0-or-later
+  - type: article
+    title: A BaSiC tool for background and shading correction of optical microscopy images
+    authors:
+      - family-names: Peng
+        given-names: Tingying
+      - family-names: Thorn
+        given-names: Kurt
+      - family-names: Schroeder
+        given-names: Timm
+      - family-names: Wang
+        given-names: Lichao
+      - family-names: Theis
+        given-names: Fabian J.
+      - family-names: Marr
+        given-names: Carsten
+      - family-names: Navab
+        given-names: Nassir
+    journal: Nature Communications
+    volume: 8
+    start: 14836
+    year: 2017
+    doi: 10.1038/ncomms14836
+  - type: software
+    title: BaSiCPy
+    authors:
+      - name: BaSiCPy developing collaboration group
+    version: 2.0.0
+    repository-code: https://github.com/peng-lab/BaSiCPy
+    license: MIT
+
+version: "1.0"
+
+doi: 10.5281/zenodo.25755005

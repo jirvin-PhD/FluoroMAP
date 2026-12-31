@@ -1,0 +1,51 @@
+# Copyright (C) 2026 University of Rochester
+# Licensed under the GNU General Public License v3.0 or later; see LICENSE.txt.
+#
+# The Python environment the Cellpose-SAM button runs in on an AMD graphics card
+# under Windows, beside the CPU's (../Cellpose-SAM), which FluoroMAP builds itself
+# on first use (Shared scripts/Cellpose.groovy, GPU ROUTES) under
+# <home>/.local/share/appose/fluoromap/cellpose-sam-rocm/. Nothing here is in the
+# install but this file and pixi.lock beside it.
+#
+# AMD's PyTorch for ROCm 7.2.1 is not on PyPI. Its five files are downloaded by
+# Cellpose.groovy from repo.radeon.com into <home>/.local/share/appose/fluoromap/
+# rocm-7.2.1/, each checked against its SHA-256 there (ROCM_FILES), so they are
+# named below by that folder's path from the environment's, the same on every
+# machine. pixi.lock pins every other file by URL and SHA-256, and FluoroMAP
+# installs with PIXI_LOCKED=true. After changing a pin, solve the lock again
+# with the five files in ../rocm-7.2.1 beside this folder:
+#   pixi lock --manifest-path pixi.toml
+#
+# Every other version is the CPU environment's. torch is AMD's 2.9.1, not the
+# CPU's 2.15.0, so the labels can differ from the CPU's by a pixel here and
+# there (Cellpose.groovy's test checks they agree). rocm-sdk-devel is not
+# needed. Windows only: Linux's ROCm route is not built.
+
+[workspace]
+name = "fluoromap-cellpose-sam-rocm"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+appose = "==0.12.0"
+cellpose = "==4.2.1.1"
+torch = { path = "../rocm-7.2.1/torch-2.9.1+rocm7.2.1-cp312-cp312-win_amd64.whl" }
+torchvision = { path = "../rocm-7.2.1/torchvision-0.24.1+rocm7.2.1-cp312-cp312-win_amd64.whl" }
+rocm = { path = "../rocm-7.2.1/rocm-7.2.1.tar.gz", extras = ["libraries"] }
+rocm-sdk-core = { path = "../rocm-7.2.1/rocm_sdk_core-7.2.1-py3-none-win_amd64.whl" }
+rocm-sdk-libraries-custom = { path = "../rocm-7.2.1/rocm_sdk_libraries_custom-7.2.1-py3-none-win_amd64.whl" }
+numpy = "==2.5.4"
+scipy = "==1.18.1"
+opencv-python-headless = "==5.0.0.93"
+tifffile = "==2026.10.15"
+imagecodecs = "==2026.10.10"
+roifile = "==2026.9.22"
+fastremap = "==1.21.0"
+fill_voids = "==2.1.2"
+segment-anything = "==1.0"
+natsort = "==8.4.0"
+tqdm = "==4.70.1"
+pillow = "==13.0.0"

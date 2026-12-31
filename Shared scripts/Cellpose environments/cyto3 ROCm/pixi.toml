@@ -1,0 +1,49 @@
+# Copyright (C) 2026 University of Rochester
+# Licensed under the GNU General Public License v3.0 or later; see LICENSE.txt.
+#
+# The Python environment the cyto3 button runs in on an AMD graphics card under
+# Windows, beside the CPU's (../cyto3), which FluoroMAP builds itself on first use
+# (Shared scripts/Cellpose.groovy, GPU ROUTES) under
+# <home>/.local/share/appose/fluoromap/cellpose3-rocm/. Nothing here is in the
+# install but this file and pixi.lock beside it.
+#
+# AMD's PyTorch for ROCm 7.2.1 is not on PyPI. Its files are downloaded by
+# Cellpose.groovy from repo.radeon.com into <home>/.local/share/appose/fluoromap/
+# rocm-7.2.1/, each checked against its SHA-256 there (ROCM_FILES), so they are
+# named below by that folder's path from the environment's, the same on every
+# machine. pixi.lock pins every other file by URL and SHA-256, and FluoroMAP
+# installs with PIXI_LOCKED=true. After changing a pin, solve the lock again
+# with the files in ../rocm-7.2.1 beside this folder:
+#   pixi lock --manifest-path pixi.toml
+#
+# Every other version is the CPU environment's. torch is AMD's 2.9.1, not the
+# CPU's 2.15.0. cyto3 needs no torchvision. Windows only: Linux's ROCm route is
+# not built.
+
+[workspace]
+name = "fluoromap-cellpose3-rocm"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+appose = "==0.12.0"
+cellpose = "==3.1.1.3"
+torch = { path = "../rocm-7.2.1/torch-2.9.1+rocm7.2.1-cp312-cp312-win_amd64.whl" }
+rocm = { path = "../rocm-7.2.1/rocm-7.2.1.tar.gz", extras = ["libraries"] }
+rocm-sdk-core = { path = "../rocm-7.2.1/rocm_sdk_core-7.2.1-py3-none-win_amd64.whl" }
+rocm-sdk-libraries-custom = { path = "../rocm-7.2.1/rocm_sdk_libraries_custom-7.2.1-py3-none-win_amd64.whl" }
+numpy = "==2.0.2"
+scipy = "==1.18.1"
+opencv-python-headless = "==5.0.0.93"
+tifffile = "==2026.4.11"
+imagecodecs = "==2026.3.6"
+roifile = "==2026.2.10"
+fastremap = "==1.21.0"
+fill_voids = "==2.1.2"
+numba = "==0.68.1"
+llvmlite = "==0.50.0"
+natsort = "==8.4.0"
+tqdm = "==4.70.1"

@@ -1,0 +1,10 @@
+Format=1
+Source=2D intensity
+MeasuredAgainst=2026-12-29 08:50:00
+Routine.1=Intensity
+Run.1=Intensity
+Intensity.Channels=1
+Intensity.SubtractFieldBackground=1
+Intensity.Readouts=Mean_Intensity:1,0,0;Selection_Area_um2:1,0,0;Median_Intensity:0,0,0;Summed_Intensity:0,0,0;Intensity_SD:0,0,0
+Intensity.Mask=
+Intensity.Output=population

@@ -1,0 +1,17 @@
+# Satisfies nellie's napari[all] requirement without installing napari.
+# Nellie's measuring code never imports napari; only its viewer plugin does.
+# It holds no module, so any `import napari` still fails plainly.
+[project]
+name = "napari"
+version = "0.0.0+fluoromap.placeholder"
+description = "Empty placeholder: napari is not installed"
+
+[project.optional-dependencies]
+all = []
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true

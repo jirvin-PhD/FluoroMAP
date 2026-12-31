@@ -1,0 +1,9 @@
+Format=1
+Source=2D dispersion
+MeasuredAgainst=2026-12-29 08:41:14
+Routine.1=Dispersion
+Run.1=Dispersion
+Dispersion.Channels=1
+Dispersion.SubtractFieldBackground=1
+Dispersion.Readouts=Intensity_Gini_Coefficient:1,0,0;Intensity_Coefficient_of_Variation:1,0,0;Half_Signal_Area_Fraction:1,0,0;Selection_Area_um2:1,0,0
+Dispersion.Mask=

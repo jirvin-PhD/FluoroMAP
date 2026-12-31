@@ -1,0 +1,15 @@
+Format=1
+Source=2D mitochondria
+MeasuredAgainst=2026-12-29 08:47:29
+Routine.1=Mitochondrial morphology
+Run.1=Mitochondrial morphology
+MitoMorphology.Channel=1
+MitoMorphology.FoundBy=Thresholding settings
+MitoMorphology.MinSizeUm2=0.050000000
+MitoMorphology.DetailUm=3.000000000
+MitoMorphology.LocalIntensityPct=1.310000000
+MitoMorphology.PreBlur=0.910000000
+MitoMorphology.BrightnessCutoffPct=20.000000000
+MitoMorphology.Measures=Mito_Area_per_Selection_Area;Mean_Branch_Length_um;Ends_per_Mito_Length;Mean_Mito_Width_um
+MitoMorphology.Mask=
+MitoMorphology.Output=population

@@ -1,0 +1,54 @@
+# Copyright (C) 2026 University of Rochester
+# Licensed under the GNU General Public License v3.0 or later; see LICENSE.txt.
+#
+# The Python environment the cyto3 button runs in, which FluoroMAP builds itself
+# on first use (Shared scripts/Cellpose.groovy, through Appose and pixi) under
+# <home>/.local/share/appose/fluoromap/. Nothing here is in the install but this
+# file and pixi.lock beside it: every package is downloaded at run time.
+#
+# cyto3 needs Cellpose 3: Cellpose 4 ships only its own models, and an unknown
+# name such as cyto3 falls back to its default with a warning. Both install as
+# the package cellpose, so cyto3 has an environment of its own.
+#
+# Every version is pinned to the environment the paper's cyto3 runs used (its pip
+# freeze), so the labels are those runs' labels. pixi.lock pins every file by URL
+# and SHA-256, and FluoroMAP installs with PIXI_LOCKED=true, so a lock that no
+# longer matches this file is refused, not re-solved. After changing a pin, solve
+# the lock again here: pixi lock --manifest-path pixi.toml
+#
+# CPU torch everywhere: PyPI's Windows and Mac wheels are CPU builds, and Linux
+# takes the CPU wheel from PyTorch's own index (PyPI's Linux torch is the CUDA
+# build, about 2.5 GB more).
+
+[workspace]
+name = "fluoromap-cellpose3"
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+appose = "==0.12.0"
+cellpose = "==3.1.1.3"
+torch = "==2.15.0"
+numpy = "==2.0.2"
+scipy = "==1.18.1"
+opencv-python-headless = "==5.0.0.93"
+tifffile = "==2026.4.11"
+imagecodecs = "==2026.3.6"
+roifile = "==2026.2.10"
+fastremap = "==1.21.0"
+fill_voids = "==2.1.2"
+numba = "==0.68.1"
+llvmlite = "==0.50.0"
+natsort = "==8.4.0"
+tqdm = "==4.70.1"
+
+# Linux's PyPI torch is the CUDA build: take the CPU wheel from PyTorch's own index
+[target.linux-64.pypi-dependencies]
+torch = { version = "==2.15.0", index = "https://download.pytorch.org/whl/cpu" }
+
+# torch 2.15's Mac wheels need macOS 14 or later
+[system-requirements]
+macos = "14.0"

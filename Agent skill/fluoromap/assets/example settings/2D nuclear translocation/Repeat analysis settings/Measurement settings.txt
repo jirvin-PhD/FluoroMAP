@@ -1,0 +1,15 @@
+Format=1
+Source=2D nuclear translocation
+MeasuredAgainst=2026-12-29 10:59:43
+Routine.1=Nuclear morphology
+Run.1=Nuclear morphology
+NuclearMorphology.NuclearChannel=2
+NuclearMorphology.Readouts=Nucleus_Area_um2:1,0,0;Nucleus_Perimeter_um:0,0,0;Nucleus_Major_Axis_um:0,0,0;Nucleus_Minor_Axis_um:0,0,0;Nucleus_Feret_Diameter_um:0,0,0;Nucleus_Min_Feret_Diameter_um:0,0,0;Nucleus_Object_Count:0,0,0;Selection_Area_um2:0,0,0;Nucleus_Area_Fraction:0,0,0;Nucleus_Aspect_Ratio:0,0,0;Nucleus_Form_Factor:0,0,0;Nucleus_Roundness:0,0,0;Nucleus_Solidity:0,0,0;Nuclear_to_Cytoplasmic_Mean_Intensity_Ratio:1,0,0;Selection_Mean_Intensity:0,0,0;Selection_Integrated_Density:0,0,0;Nucleus_Integrated_Density_Fraction:0,0,0;Nucleus_to_Selection_Mean_Intensity_Ratio:0,0,0
+NuclearMorphology.Channels=1
+NuclearMorphology.SubtractFieldBackground=1
+NuclearMorphology.MasksOnly=0
+NuclearMorphology.Mask=
+NuclearMorphology.LocalIntensityPercent=8
+NuclearMorphology.EdgeSmoothingPx=4
+NuclearMorphology.SplitUm=0
+NuclearMorphology.SmallestNucleusUm2=20

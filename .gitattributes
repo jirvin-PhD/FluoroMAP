@@ -1,0 +1,31 @@
+# Text is LF on every system, in the repository and in a working copy. bash and
+# gawk cannot read a carriage return, and verify.sh fails on one in the code.
+* text=auto eol=lf
+
+*.awk     text
+*.cff     text
+*.config  text
+*.groovy  text
+*.html    text
+*.ijm     text
+*.js      text
+*.lock    text
+*.md      text
+*.py      text
+*.R       text
+*.sh      text
+*.toml    text
+*.txt     text
+
+# Never converted, and not compared as text
+*.cpproj  binary
+*.png     binary
+
+# Written by a program, so GitHub folds them in a comparison
+*.lock           linguist-generated
+logo_base64.txt  linguist-generated -diff
+
+# The documents have records of their own, the FluoroMAP project guidelines and the
+# IJM Book of Laws (README.md has the DOIs). A clone holds them. An archive of the
+# code leaves them out, GitHub's Download ZIP and a release's source code included.
+/Documentation  export-ignore

@@ -1,0 +1,15 @@
+Format=1
+Source=3D colocalization over time
+MeasuredAgainst=2026-12-29 09:53:31
+Routine.1=Colocalization 3D T
+Run.1=Colocalization 3D T
+Colocalization3DT.Channels=1;2
+Colocalization3DT.Readouts=Pearson_Correlation:1,0,0;Pearson_Correlation_above_Thresholds:1,0,0;Fraction_of_Intensity_Colocalized:1,0,0;Fraction_of_Volume_Colocalized:1,0,0;Costes_Threshold:1,0,0
+Colocalization3DT.SubtractBackground=0
+Colocalization3DT.Mask=
+Colocalization3DT.Mask.Channel1=
+Colocalization3DT.Mask.Channel2=
+Colocalization3DT.Output=population
+Colocalization3DT.OverTime=1,1,1,1,1,1,1,1
+Colocalization3DT.ClockMode=Seconds
+Colocalization3DT.FrameIntervalS=90

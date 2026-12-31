@@ -1,0 +1,17 @@
+Format=1
+Source=2D many nuclei
+MeasuredAgainst=2026-12-29 08:20:10
+Routine.1=Many nuclei
+Run.1=Many nuclei
+ManyNuclei.NuclearChannel=1
+ManyNuclei.Readouts=Nuclei_Count:1,0,0;Nuclei_Mean_Area_um2:1,0,0;Nuclei_Median_Area_um2:1,0,0;Nuclei_Total_Area_um2:1,0,0;Nuclei_Mean_Intensity:1,0,0
+ManyNuclei.Channels=1
+ManyNuclei.SubtractFieldBackground=1
+ManyNuclei.MasksOnly=0
+ManyNuclei.Mask=
+ManyNuclei.NucleusThreshold=5
+ManyNuclei.SplitUm=0.600000000
+ManyNuclei.SmallestNucleusUm2=50
+ManyNuclei.ExcludeAtSelectionEdge=0
+ManyNuclei.OutlineBase=0
+ManyNuclei.ManyMethod=Thresholding

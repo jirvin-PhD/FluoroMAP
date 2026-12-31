@@ -1,0 +1,11 @@
+Format=1
+Source=FRAP
+MeasuredAgainst=2026-12-29 09:02:43
+Routine.1=FRAP and FDAP
+Run.1=FRAP and FDAP
+FRAP.Channels=1
+FRAP.SubtractFieldBackground=0
+FRAP.CorrectMode=Divide by raw values
+FRAP.Readouts=Half_Time_s:1,0,0;Mobile_Fraction:1,0,0;Immobile_Fraction:1,0,0;Excitation_Depth:1,0,0;Fit_Plateau:1,0,0;Fit_R_Squared:1,0,0;Fit_Converged:1,0,0;Decay_Model:1,0,0;Excitation_Frame:1,0,0;Prebleach_Frames:1,0,0;Unexcited_Decay_Rate_per_s:1,0,0;Excited_Region_Area_um2:1,0,0
+FRAP.Mask=
+FRAP.Output=traces

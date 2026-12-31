@@ -1,0 +1,32 @@
+# Microscopy data
+*.tif
+*.tiff
+*.oib
+*.oif
+*.czi
+*.lif
+*.lof
+*.nd2
+*.lsm
+*.ims
+
+# ImageJ working files
+*.roi
+RoiSet.zip
+
+# Build output
+**/Exporting/build/
+**/shinylive/
+**/shinylive-sw.js
+*.wasm
+*.data.gz
+*.tgz
+
+# R and Python working files
+Rplots.pdf
+.Rhistory
+.RData
+__pycache__/
+
+# Windows folder settings
+desktop.ini

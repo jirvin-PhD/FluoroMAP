@@ -1,0 +1,14 @@
+Format=1
+Source=Fluorescence lifetime
+MeasuredAgainst=2026-12-29 09:34:26
+Routine.1=Fluorescence lifetime T
+Run.1=Fluorescence lifetime T
+LifetimeT.Form=components
+LifetimeT.Channels=1;2
+LifetimeT.ComponentLifetimes=0.6;3.4
+LifetimeT.Readouts=Intensity_Weighted_Lifetime_ns:1,0,0;Fitted_Pixel_Fraction:1,0,0;Selection_Area_um2:1,0,0
+LifetimeT.Mask=
+LifetimeT.Output=traces
+LifetimeT.OverTime=1,1,1,1,1,1,1,1
+LifetimeT.ClockMode=Seconds
+LifetimeT.FrameIntervalS=5.307100000

@@ -1,0 +1,424 @@
+IJM Book of Laws tests
+ImageJ 2.18.0/1.54p, Java 21.0.7, Windows 11 10.0
+runs: headless, -batch, -macro, -macro, window shown, launcher, launcher, launcher, launcher, launcher
+
+## 01 Variables and scope
+PASS	var-x-with-no-initializer-reads-as-0
+PASS	reading-a-name-that-was-never-declared-throws-when-its-line-runs
+PASS	a-function-can-read-an-outer-variable-but-cannot-write-one
+PASS	return-s-of-a-variable-the-main-code-set-without-var-gives-nan-for-a-string-and-aborts-for-an-array
+PASS	inside-a-function-a-var-s-name-is-the-global
+PASS	arrays-pass-by-reference-and-b-a-aliases
+PASS	newarray-x-with-one-numeric-argument-is-a-length-never-a-value
+PASS	an-array-element-holds-a-number-or-a-string-never-an-array-so-a-list-per-group-lies-in-one-flat-array
+PASS	a-write-past-an-array-s-end-grows-the-array-a-read-past-its-end-aborts
+PASS	a-macro-array-costs-44-bytes-an-element-and-array-concat-in-a-loop-costs-the-square-of-the-length
+PASS	array-rankpositions-keeps-tied-values-in-the-order-it-was-given
+PASS	random-seed-n-seeds-the-next-noise-command-too-unless-a-random-comes-first
+PASS	5-2-does-not-parse-and-nan-accumulates
+PASS	ceil-is-not-a-built-in-math-ceil-is
+PASS	every-live-variable-shares-one-stack-of-1000
+PASS	array-fill-takes-a-number-alone-and-a-string-fills-the-array-with-nan
+
+## 02 The parser
+PASS	1-a-user-call-may-not-begin-the-right-of-a-compound-assignment
+PASS	2-a-string-returning-call-may-not-lead-an-operator
+PASS	3-what-an-argument-may-hold
+PASS	4-an-array-returning-call-may-not-be-a-built-in-s-argument
+PASS	5-some-dotted-built-ins-refuse-a-string-returning-call
+PASS	a-call-returning-a-number-is-fine-in-these-positions
+PASS	and-do-not-short-circuit
+PASS	after-a-string-numbers-next-to-each-other-are-added-first
+PASS	true-is-1-a-boolean-concatenates-as-1-or-0
+PASS	a-built-in-s-name-is-not-available-for-a-variable-or-a-function
+PASS	a-function-s-name-is-not-available-for-a-variable
+PASS	a-call-to-a-function-no-file-defines-fails-only-when-it-runs
+PASS	a-call-with-the-wrong-number-of-arguments-fails-at-the-call
+PASS	between-strings-ignores-case-the-string-functions-do-not
+PASS	return-a-b-returns-a-and-return-s-x-throws
+PASS	lengthof-x-s-aborts-with-a-variable-first-it-reads-no-sum
+PASS	a-b-k-aborts-and-as-a-statement-take-an-element-only-by-one-name-or-number
+PASS	a-number-literal-is-exact-to-15-significant-figures-parsefloat-always-is
+PASS	a-raw-line-break-inside-a-string-literal-loads-and-fails-when-the-statement-runs
+PASS	file-lastmodified-path-returns-a-string
+PASS	a-string-built-in-as-a-bare-statement-prints-its-result-to-the-log
+PASS	a-macro-starts-in-loose-syntax-and-its-first-if-ends-it
+PASS	multiple-return-built-ins-write-into-their-arguments
+PASS	a-comment-with-a-broken-end-swallows-the-code-after-it
+
+## 03 Loops and control flow
+PASS	loops-and-control-flow
+
+## 04 Selections
+PASS	run-duplicate-crops-to-an-active-selection-and-with-none-copies-the-whole-frame
+PASS	run-add-selection-goes-before-run-duplicate-because-a-rectangle-is-not-carried
+PASS	the-selection-duplicate-carries-lands-at-0-0-on-the-copy
+PASS	run-restore-selection-centers-a-selection-that-does-not-fit-the-target
+PASS	restore-selection-brings-back-the-selection-saved-last-not-the-last-image-s
+PASS	create-selection-restore-selection-transfers-an-irregular-region-exactly-while-the-source-is-current
+PASS	run-select-none-then-run-restore-selection-on-the-same-image-puts-back-the-exact-selection
+PASS	run-create-selection-on-a-mask-selects-the-foreground
+PASS	run-create-selection-on-a-mask-with-no-foreground-leaves-no-selection
+PASS	run-create-selection-on-a-mask-with-a-hole-excludes-the-hole
+PASS	an-overlapping-shift-drag-is-one-traced-outline-not-a-composite
+PASS	an-unqualified-command-acts-on-the-current-image-and-after-close-that-is-any-survivor
+PASS	newimage-run-duplicate-and-imagecalculator-create-leave-their-output-current
+PASS	run-select-none-with-no-image-open-does-not-throw-setcolor-and-resetthreshold-do
+PASS	a-selection-scopes-the-filters-gaussian-blur-included-and-not-a-conversion
+PASS	run-crop-drops-a-rectangle-and-keeps-any-other-selection-run-duplicate-of-a-rectangle-leaves-it-on-the-source
+PASS	clear-and-clear-outside-fill-with-the-background-color-not-zero
+PASS	run-make-inverse-then-run-set-value-0-clears-outside-a-selection-without-the-background-color
+PASS	getselectioncoordinates-x-y-returns-the-selection-s-own-definition-and-is-its-identity
+PASS	bounds-are-not-an-identity-and-neither-are-bounds-plus-area
+PASS	getselectioncoordinates-with-nothing-selected-aborts-with-selection-required
+PASS	an-oval-or-rectangle-at-fractional-bounds-is-measured-on-whole-pixel-bounds-and-comes-out-larger
+
+## 05 Overlays
+PASS	overlay-entries-keep-the-order-they-were-added-in-and-survive-a-tiff-save
+PASS	duplicate-carries-the-overlay-onto-the-copy-moved-to-the-crop-and-drops-entries-outside-it
+PASS	overlay-activateselection-i-leaves-the-selection-active-so-a-later-duplicate-crops
+PASS	activating-an-entry-that-has-a-position-moves-the-image-to-it
+PASS	overlay-removeselection-i-compacts-and-renumbers
+PASS	add-selection-appends-to-the-source-image-s-overlay
+PASS	add-selection-on-a-one-plane-composite-gives-the-entry-no-position
+PASS	add-selection-on-a-hyperstack-ties-the-entry-to-the-current-frame-or-plane
+PASS	add-selection-does-not-deduplicate
+PASS	entries-added-from-one-unchanged-selection-are-one-object-so-a-per-frame-position-does-not-stick
+PASS	in-script-an-overlay-finds-a-selection-by-its-shape-not-by-which-object-it-is
+PASS	overlay-addselection-on-a-stack-does-not-tie-the-entry-to-the-frame-it-was-added-on
+PASS	overlay-addselection-accepts-a-fill-including-an-alpha-prefixed-hex
+PASS	an-empty-stroke-is-not-an-invisible-one-a-transparent-hex-stroke-is
+PASS	an-outline-of-a-region-with-a-hole-traces-the-hole
+PASS	overlay-entries-pick-up-clicks-and-drags-until-overlay-selectable-false
+PASS	with-no-selection-and-no-threshold-run-create-mask-masks-the-overlay
+PASS	one-overlay-can-carry-a-separate-region-per-frame-of-a-hyperstack
+PASS	never-address-per-frame-overlay-entries-by-index
+
+## 06 Painting on an image
+PASS	settool-paintbrush-tool-gets-whichever-of-two-same-named-paintbrushes-the-toolbar-holds
+PASS	one-exact-color-is-read-back-from-an-rgb-image-by-thresholding-each-channel-at-its-component-and-anding
+PASS	a-ramp-lut-already-holds-its-end-color-wherever-the-display-saturates
+PASS	taking-the-canvas-off-its-own-mouse-listener-lists-stops-every-tool-on-that-window
+
+## 07 ROI Manager
+PASS	with-no-manager-window-a-batch-mode-population-is-lost-on-leaving-batch-mode
+PASS	close-roi-manager-with-show-all-active-raises-a-modal-dialog
+PASS	show-all-can-put-the-manager-s-rois-into-a-saved-file
+PASS	roimanager-count-opens-the-manager-window-as-a-side-effect
+PASS	overlay-activateselection-i-with-run-create-mask-and-analyze-particles-show-masks-make-masks-without-the-manager
+PASS	the-manager-window-opens-at-the-manager-loc-preference-centered-with-none
+
+## 08 Measurement
+PASS	every-measurement-honors-a-selection-only-run-measure-honors-limit-to-threshold
+PASS	run-measure-measures-an-irregular-selection-s-shape-by-every-route
+PASS	getvalue-ignores-which-columns-set-measurements-ticks-but-follows-its-redirect-and-adds-no-results-row
+PASS	gethistogram-and-getrawstatistics-count-a-selection-s-shape-not-its-box
+PASS	each-image-keeps-its-own-selection-and-current-channel
+PASS	pixel-counts-come-from-getrawstatistics-getstatistics-gives-calibrated-area
+PASS	on-a-32-bit-image-an-area-and-a-pixel-count-leave-out-nan-pixels
+PASS	limit-to-threshold-splits-run-measure-from-the-getters
+PASS	redirect-measures-in-another-image-and-a-stale-one-aborts-or-measures-a-closed-image-name-redirect-none
+
+## 09 Bit depth, histograms and intensity scaling
+PASS	past-an-image-s-depth-setpixel-and-changevalues-clamp-and-setcolor-aborts
+PASS	run-8-bit-scales-by-the-current-display-range-setminandmax-before-every-conversion
+PASS	set-the-range-and-convert-to-8-bit-to-bake-a-display-range-into-pixels-the-lut-comes-too
+PASS	setminandmax-stores-an-integer-range-at-16-bit
+PASS	a-gamma-curve-put-in-the-lut-changes-no-pixel-and-is-saved-with-every-copy
+PASS	gamma-on-8-bit-truncates
+PASS	gethistogram-is-value-indexed-at-8-bit-and-at-65536-bins-and-scaled-at-16-bit-with-256
+PASS	at-16-bit-a-width-read-off-a-256-bin-histogram-is-a-function-of-the-maximum
+PASS	the-mode-can-be-the-clip-level-and-then-every-mode-anchored-statistic-inverts
+PASS	a-percentile-read-from-a-histogram-moves-in-steps-of-range-bins
+PASS	an-rgb-histogram-is-a-gray-histogram-and-its-scale-is-a-preference
+PASS	the-five-argument-gethistogram-aborts-at-8-bit-and-on-rgb
+PASS	the-sixth-argument-of-getstatistics-is-not-value-indexed-at-16-bit-getrawstatistics-is
+PASS	bin-a-label-image-with-the-plain-value-indexed-form
+PASS	on-a-32-bit-image-find-the-highest-value-below-the-maximum-with-changevalues-on-a-copy
+PASS	a-saved-composite-carries-its-luts-and-its-display-mode
+PASS	a-grayscale-channel-swamps-a-colored-one-in-composite-mode
+PASS	each-channel-s-display-range-survives-saving-subtract-and-a-crop
+PASS	setminandmax-on-an-rgb-image-rewrites-its-pixels
+PASS	run-enhance-contrast-saturated-x-reads-the-selection-s-histogram-and-sets-the-whole-channel-s-range
+PASS	converting-8-bit-to-16-bit-does-not-bake-an-inverting-lut-into-the-values
+PASS	an-inverting-lut-flips-which-side-dark-means-run-grays-before-thresholding-a-mask
+PASS	run-enhance-contrast-saturated-x-is-not-a-dependable-auto-stretch
+PASS	b-c-auto-puts-its-floor-below-the-background-so-an-empty-frame-blows-out
+
+## 10 Thresholding and binary images
+PASS	at-16-bit-setautothreshold-resets-the-display-range-unless-told-no-reset-and-then-the-range-moves-the-cut-at-8-bit-it-cannot
+PASS	resetminandmax-sets-a-16-bit-image-to-the-16-bit-range-preference-not-to-its-data
+PASS	setautothreshold-at-16-bit-takes-256-bins-unless-told-16-bit-so-one-bright-pixel-can-take-the-cut
+PASS	16-bit-suits-otsu-changes-what-other-methods-return-and-is-not-inert-at-8-bit-or-32-bit
+PASS	setautothreshold-is-scoped-by-a-selection-image-wide-across-slices-and-dark-selects-the-bright-side
+PASS	a-misspelled-setautothreshold-method-neither-aborts-nor-falls-back
+PASS	convert-to-mask-uses-a-threshold-already-set-and-auto-thresholds-when-none-is
+PASS	at-8-bit-a-fractional-lower-threshold-rounds-up
+PASS	at-16-bit-setthreshold-rounds-its-bounds-to-whole-numbers-at-32-bit-convert-to-mask-compares-floats
+PASS	one-histogram-predicts-every-threshold-on-a-32-bit-image-except-at-a-pixel-on-the-cut
+PASS	a-threshold-multiplier-acts-only-where-the-histogram-has-content-between-the-old-cut-and-the-new
+PASS	despeckle-on-a-mask-is-a-3-3-majority-filter-smooth-then-convert-to-mask-is-one-only-at-a-cut-of-128
+PASS	imagecalculator-is-exact-set-algebra-on-0-255-masks
+PASS	imagecalculator-on-images-of-different-sizes-does-not-abort
+PASS	imagecalculator-subtract-create-clamps-in-the-first-operand-s-type-write-32-bit-for-a-signed-difference
+PASS	a-local-adaptive-threshold-is-a-gaussian-blurred-32-bit-copy-subtracted-at-opencv-s-sigma
+PASS	gaussian-blur-under-sigma-0-7-px-does-not-deliver-its-sigma
+PASS	run-mean-radius-0-is-a-5-pixel-cross-not-the-identity-so-are-median-minimum-maximum-and-variance
+PASS	distance-map-counts-the-outside-of-the-frame-as-foreground
+PASS	distance-map-is-exact-to-13-px-from-the-background-past-that-a-few-pixels-come-out-long
+PASS	find-maxima-treats-a-32-bit-image-titled-edm-of-as-a-distance-map
+PASS	on-one-value-everywhere-setautothreshold-returns-that-value-as-the-cut-and-every-pixel-passes-it
+
+## 11 Counting and the Results table
+PASS	where-analyze-particles-puts-its-rows-depends-on-whether-a-results-window-is-open
+PASS	display-raises-the-results-window
+PASS	count-masks-always-emits-a-16-bit-label-image
+PASS	a-count-masks-label-is-a-results-table-row-number
+PASS	label-connected-components-with-an-8-connected-floodfill
+PASS	analyze-particles-with-four-also-includes-holes-the-particleanalyzer-class-does-not
+PASS	analyze-particles-add-keeps-a-particle-s-holes-inside-its-selection
+PASS	what-saveas-results-writes
+PASS	a-column-first-written-on-a-late-row-reads-0-on-every-earlier-row
+PASS	analyze-particles-clear-display-wipes-rows-built-by-setresult
+PASS	run-clear-results-removes-the-label-column-and-getresultlabel-then-throws-a-java-exception
+
+## 12 Batch mode
+PASS	setbatchmode-false-discards-every-hidden-image-but-the-active-one
+PASS	a-helper-that-leaves-batch-mode-must-restore-it
+PASS	a-rectangle-selection-does-not-appear-on-an-image-shown-by-setbatchmode-show
+PASS	setbatchmode-show-and-setbatchmode-hide-are-a-pair
+PASS	setbatchmode-hide-on-an-image-already-hidden-only-selects-it
+PASS	close-title-reselects-the-image-that-was-current-by-id-even-one-already-closed
+PASS	getimageid-after-a-command-that-makes-an-image-may-still-name-the-source
+PASS	interpreter-removebatchmodeimage-keeps-one-hidden-image-out-of-an-exit-and-display
+PASS	a-hidden-image-is-found-by-its-id-from-any-thread-while-batch-mode-is-on
+PASS	run-add-selection-works-inside-batch-mode
+PASS	a-crop-loop-saved-inside-batch-mode-writes-the-same-files-many-times-faster
+
+## 13 Dialogs
+PASS	dialog-getnumber-reads-the-numeric-fields-in-the-order-they-were-added-sliders-included
+PASS	dialog-create-is-modal-and-dialog-createnonblocking-is-not-both-hold-the-macro-at-dialog-show
+PASS	dialog-text-is-drawn-in-a-proportional-font
+PASS	dialog-getnumber-returns-an-untouched-field-s-default-not-what-it-displays
+PASS	a-run-option-whose-text-is-what-a-numeric-field-displays-gets-the-field-s-unrounded-default-outside-headless
+PASS	dialog-addslider-clamps-an-out-of-range-default-and-returns-the-clamped-value
+PASS	dialog-addimage-s-takes-a-file-path-never-an-open-image
+PASS	dialog-addimage-draws-one-plane-through-one-lut-and-nothing-on-top
+PASS	dialog-addimage-reads-its-file-once
+PASS	dialog-addimage-shows-native-pixels-never-scaled-with-no-scroll
+PASS	dialog-addimage-is-not-a-field-and-works-in-batch-mode
+PASS	from-a-script-genericdialog-addimage-imageplus-takes-an-image-in-memory
+
+## 14 Window management
+PASS	the-size-in-setlocation-x-y-w-h-is-a-request-measure-before-placing-from-it
+PASS	setlocation-cannot-place-a-hidden-image-and-moves-a-window-shown-in-batch-mode
+PASS	run-tile-does-nothing-to-hidden-windows
+PASS	getlocationandsize-returns-0-0-0-0-for-a-freshly-created-hidden-image
+PASS	a-new-window-is-zoomed-out-until-the-image-fits-below-the-toolbar
+PASS	imagewindow-setnextlocation-x-y-places-the-next-window-built-and-only-that-one
+PASS	a-window-built-off-every-screen-fitted-there-and-moved-on-once-is-never-seen-unfinished
+PASS	setlocation-x-y-moves-the-active-window-setlocation-x-y-w-h-moves-the-current-image-s
+PASS	the-log-and-the-results-window-open-at-the-geometry-the-last-one-saved-not-at-a-platform-default
+SKIP	the-log-is-placed-and-sized-through-eval-and-the-geometry-sticks	the image is not what the screen shows beside the Log
+PASS	the-main-window-moves-only-through-eval-and-run-main-window-enter-does-not-exist-on-macos
+PASS	the-command-table-omits-installed-macros-which-run-still-finds
+PASS	the-main-window-does-not-scale-with-the-screen
+PASS	most-window-chores-need-no-eval
+PASS	selectwindow-on-any-window-but-the-toolbar-can-wait-up-to-1-s
+PASS	the-console-is-not-an-imagej-window-and-the-macro-language-cannot-see-it
+PASS	only-stderr-opens-the-console-and-hiding-it-does-not-hold
+PASS	pane-setwindow-null-silences-the-console-and-keeps-its-text
+PASS	window-getwindows-keeps-disposed-windows
+
+## 15 Headless
+PASS	unattended-getinfo-log-is-print-goes-to-stdout-so-write-what-must-be-read-back-to-a-file
+PASS	runmacro-path-arg-runs-another-macro-file-headless-and-an-exit-inside-it-ends-only-that-macro
+PASS	analyze-particles-runs-headless-on-the-fiji-2-18-launcher
+PASS	under-batch-analyze-particles-runs
+PASS	analyze-skeleton-2d-3d-writes-no-rows-without-an-imagej-instance-and-fails-silently
+PASS	under-the-batch-launcher-analyze-skeleton-2d-3d-fills-no-results-table-with-show-its-branch-information-table-fills
+PASS	bio-formats-windowless-importer-does-not-run-headless-and-run-returns-having-opened-nothing
+PASS	ext-openimageplus-path-opens-a-proprietary-format-headless
+PASS	from-a-script-loci-plugins-bf-openimageplus-runs-headless
+PASS	is-batch-mode-is-always-1-headless-and-setbatchmode-false-still-discards-hidden-images
+PASS	find-maxima-runs-headless-both-output-forms
+PASS	these-commands-are-byte-identical-to-the-gui
+PASS	these-ran-headless-without-an-error
+PASS	settool-throws-headless
+PASS	getinfo-java-awt-headless-is-true-headless-and-invalid-key-in-the-gui
+PASS	roimanager-throws-headless-roimanager-reset-included
+PASS	a-non-blocking-dialog-cannot-run-headless-and-a-plain-one-needs-its-options-set-before-dialog-create
+PASS	headless-a-dialog-field-reads-the-option-keyed-by-the-first-word-of-its-label
+PASS	a-text-area-ignores-its-option-headless-so-convolve-applies-its-default-kernel
+PASS	a-dialog-listener-is-called-headless-once
+PASS	print-clear-prints-the-literal-text-headless
+
+## 16 Running a macro from a script host
+PASS	ij-runmacrofile-is-synchronous-and-runs-the-macro-on-the-calling-thread
+PASS	a-child-s-exit-stops-the-child-and-returns-to-the-caller-it-does-not-propagate
+PASS	ij-runmacrofile-returns-aborted-for-exit-and-for-an-error-alike
+PASS	an-abort-interpreter-abort-what-escape-calls-returns-null-like-a-macro-that-returns-nothing
+PASS	interpreter-getinstance-done-is-true-after-every-ending
+PASS	exit-inside-batch-mode-does-not-leak-batch-mode
+PASS	exit-message-blocks-on-its-dialog
+PASS	eval-script-runs-on-the-calling-macro-s-thread
+PASS	the-second-argument-of-ij-runmacrofile-path-arg-is-the-macro-s-getargument-and-nothing-else
+PASS	a-macro-started-from-a-swing-callback-must-go-on-its-own-thread
+PASS	a-script-host-window-is-a-swing-window-with-swing-s-rules
+PASS	a-dialog-a-macro-cannot-build-built-from-script-inside-the-macro
+PASS	awt-components-do-not-paint-offscreen-swing-ones-do
+PASS	dispatchevent-delivers-a-key-event-to-its-own-component-focused-or-not-a-posted-one-goes-to-the-focus-owner
+PASS	every-eval-script-starts-from-nothing-so-a-long-script-keeps-its-own-engine
+PASS	what-an-eval-script-builds-outlives-it-a-window-a-javax-swing-timer-and-the-functions-they-call
+PASS	fiji-s-version-is-its-app-class-s-found-by-name-getversion-answers-imagej-s
+PASS	getinfo-version-reads-an-image-property-and-aborts-when-no-image-is-open
+PASS	eval-script-returns-when-the-script-fails-and-the-macro-carries-on
+PASS	which-javascript-engine-answers-is-not-fixed
+
+## 17 Performance
+PASS	in-a-macro-loop-a-test-that-skips-a-getpixel-costs-more-than-the-getpixel
+PASS	overlay-activateselection-i-addresses-objects-3-2-faster-than-roimanager-select-i
+PASS	one-histogram-of-a-label-image-times-a-mask-counts-every-component-at-once-439
+PASS	ordering-tests-cheap-to-expensive-is-worth-2-55-when-the-cheap-test-rejects-most-candidates
+PASS	analyze-particles-as-a-size-gate-costs-per-object-so-a-mask-full-of-specks-is-its-worst-case
+PASS	compiled-speed-from-a-macro-with-nothing-to-install
+PASS	setbatchmode-true-is-worth-3-45-for-open-on-a-real-image
+PASS	batch-mode-hides-a-bio-formats-import-too-time-leaving-batch-mode-not-entering-it
+PASS	file-opening
+PASS	on-nashorn-a-global-regular-expression-over-a-long-text-takes-the-square-of-its-length-test-it-line-by-line
+PASS	on-g1-a-plane-larger-than-half-a-heap-region-costs-whole-regions-2048-16-bit-planes-take-twice-their-bytes-on-a-24-gb-heap
+PASS	limits-looked-for-and-not-met
+
+## 18 Stacks and hyperstacks
+PASS	a-command-that-filters-a-stack-acts-on-the-current-plane-unless-its-option-string-says-stack-or-the-image-is-a-composite-in-composite-mode
+PASS	an-option-string-suppresses-a-stack-s-prompt-and-does-not-by-itself-reach-every-plane
+PASS	in-composite-mode-run-set-and-the-other-process-math-commands-change-every-plane-unless-told-slice
+PASS	analyze-particles-without-stack-counts-one-frame-of-a-stack
+PASS	concatenate-joins-n-single-frame-c-channel-images-as-a-c-1-n-hyperstack-and-single-channel-ones-as-a-z-stack
+PASS	concatenate-pads-mismatched-xy-and-discards-mismatched-calibration-with-no-error
+PASS	z-project-with-one-non-channel-axis-projects-that-axis-and-keeps-the-channels
+PASS	average-intensity-keeps-a-16-bit-stack-s-depth-and-rounds-so-a-mean-under-0-5-is-written-0
+PASS	on-a-c-z-t-z-project-without-all-keeps-only-the-current-frame
+PASS	a-stop-built-from-the-slice-count-truncates-a-time-projection
+PASS	to-project-time-while-z-survives-flatten-c-z-onto-the-channel-axis
+PASS	swapping-z-and-t-with-stack-setdimensions-c-t-z-projects-the-wrong-planes
+PASS	both-one-pass-projections-match-the-duplicate-project-reassemble-loop-2-5-faster
+PASS	grouped-z-project-ignores-group-on-a-hyperstack
+PASS	stack-setdimensions-re-labels-the-axes-and-moves-no-pixels
+PASS	stack-setchannel-n-does-not-throw-on-a-single-image-stack-setdisplaymode-does
+PASS	stack-setchannel-past-the-channel-count-clamps-so-nslices-is-not-a-channel-loop-bound
+PASS	on-a-plain-stack-duplicate-ignores-frames-slices-and-channels
+PASS	without-duplicate-duplicate-of-a-composite-in-composite-mode-copies-every-channel-of-the-current-plane
+PASS	run-duplicate-duplicate-channels-1-2-4-returns-channel-1-alone
+PASS	one-channel-duplicated-out-of-a-c-t-hyperstack-is-not-a-hyperstack-and-z-project-projects-its-time-axis
+PASS	a-plain-hyperstack-has-one-display-range-and-one-lut-for-all-its-channels-and-no-display-mode
+
+## 19 Opening, converting and window identity
+PASS	run-bio-formats-importer-asks-only-when-its-option-string-does-not-name-the-file
+PASS	open-on-a-native-file-is-bio-formats-with-no-option-pinned-and-it-asks-unless-a-windowless-preference-is-set
+PASS	the-windowless-importer-ignores-its-option-string-and-the-saved-preferences-and-saves-its-own-over-them
+PASS	bio-formats-exporter-is-about-4-slower-than-saveas-tiff
+PASS	the-imagej-bio-formats-importer-has-no-reader-cache
+PASS	a-tiff-saved-from-a-bio-formats-import-keeps-the-file-s-original-metadata-as-its-info-text-and-no-ome-field
+PASS	a-slice-label-belongs-to-a-c-z-t-plane-not-to-a-channel
+PASS	z-project-drops-every-slice-label-the-other-common-operations-keep-them
+PASS	test-labeled-by-my-code-by-an-exact-match-bio-formats-writes-labels-of-its-own
+PASS	merge-channels-with-non-contiguous-slots-inserts-no-blank-channels
+PASS	a-single-slot-merge-channels-produces-no-composite
+PASS	the-merge-result-is-named-composite-for-a-z-stack-and-merged-for-a-time-series
+PASS	a-cn-slot-sets-the-channel-color-only-when-every-source-is-grayscale
+PASS	split-channels-hands-each-channel-the-composite-s-own-planes-with-its-lut-and-range-and-closes-the-composite
+PASS	a-channel-lut-survives-saving-projection-and-duplication-run-rgb-color-bakes-it-in
+PASS	run-rgb-color-converts-a-plain-image-in-place-and-makes-a-new-window-from-any-composite
+PASS	image-properties
+
+## 20 Text and file IO
+PASS	file-openasstring-adds-a-line-break-to-a-file-that-does-not-end-in-one
+PASS	a-bare-number-in-a-string-loses-digits
+PASS	saveas-zip-is-lossless-and-open-gives-back-everything-a-tiff-does
+PASS	open-on-a-half-written-tiff-or-zip-returns-an-image-and-carries-on
+PASS	split-splits-on-each-character-of-its-separator-and-drops-empty-values-except-with-n-or-a-regex
+PASS	file-delete-as-a-bare-statement-prints-1-to-the-log
+PASS	file-copy-from-to-copies-byte-for-byte-and-aborts-when-from-is-missing
+PASS	escape-text-for-a-javascript-literal-by-looping-over-its-characters-not-with-replace
+PASS	getdirectory-returns-backslashes-on-windows-and-a-generated-macro-s-string-literal-reads-them-as-escapes
+PASS	print-clear-creates-the-log-window
+PASS	a-log-cleared-for-a-progress-readout-loses-its-per-item-lines
+PASS	a-save-onto-a-file-another-program-has-open-stops-the-macro-renaming-the-file-onto-itself-tests-for-it
+
+## 21 Plugins
+PASS	an-option-value-containing-a-space-needs-brackets
+PASS	calling-java-with-call
+PASS	outside-headless-an-option-value-starting-0x-is-a-hexadecimal-integer-so-string-format-a-x-arrives-as-0
+SKIP	morpholibj-s-size-opening-2d-3d-labels-at-4-connectivity-analyze-particles-traces-at-8	MorphoLibJ (update site IJPB-plugins) is not installed
+PASS	run-convolve-does-not-normalize-its-kernel-unless-the-options-say-normalize
+PASS	an-ext-name-present-in-the-jar-may-still-be-unrecognized
+PASS	registering-ext-functions-replaces-every-earlier-registration
+PASS	skeleton-topology
+PASS	find-connected-regions-opens-a-cancel-window-on-every-call-unless-imagej-is-headless
+PASS	find-connected-regions-makes-a-pass-over-the-whole-stack-for-every-region-it-finds
+PASS	run-trackmate-gives-a-macro-its-result-only-through-save-to
+
+## 22 Curve fitting
+PASS	fit-dofit-never-says-that-a-fit-failed
+PASS	a-fitted-rate-b-can-come-back-negative-and-ln-2-b-is-then-a-negative-half-time
+PASS	a-near-perfect-rsquared-can-come-with-a-negative-amplitude
+PASS	an-equation-name-the-build-does-not-carry-aborts-fit-dofit-check-it-against-fit-getequation
+PASS	exponential-recovery-and-exponential-with-offset-share-a-parameter-order
+PASS	fit-runs-headless-fit-plot-included
+
+## 23 Calibration and units
+PASS	run-set-scale-keeps-the-old-pixel-aspect-ratio-unless-the-options-say-pixel-1
+PASS	run-set-scale-on-a-stack-replaces-a-z-step-of-exactly-1-0-with-the-new-width
+PASS	pixel-in-set-scale-is-height-over-width
+PASS	an-anisotropic-scale-survives-a-tiff-round-trip
+PASS	a-z-depth-of-0-is-kept-where-1-0-is-not
+PASS	stack-setframeinterval-and-stack-settunit-write-a-series-clock-and-it-survives-what-calibration-survives
+PASS	the-bio-formats-importer-s-z-step-is-physicalsizez-and-its-frame-interval-timeincrement-else-the-mean-deltat-step
+PASS	bio-formats-reads-an-imagej-tiff-s-frame-interval-as-seconds-whatever-its-unit
+PASS	fiji-s-open-hands-a-file-named-ome-tif-to-bio-formats
+PASS	a-global-set-scale-overrides-every-image-s-own-calibration
+PASS	clearing-a-global-scale-after-a-file-is-opened-loses-that-file-s-own-calibration
+PASS	a-unit-reads-back-plural-unit-micron-returns-microns
+PASS	bio-formats-reads-a-tiff-stating-a-resolution-of-1-in-no-unit-as-1-micron
+PASS	ext-getpixelsphysicalsizex-y-reads-a-pixel-size-before-the-file-is-open
+PASS	when-the-value-is-absent-ext-getpixelsphysicalsizex-leaves-its-variable-untouched
+PASS	ext-getpixelstimeincrement-throws-on-a-file-that-carries-no-increment
+PASS	ext-getpixelsphysicalsizex-aborts-on-a-size-in-a-unit-that-is-not-a-length
+PASS	calibration-survives-every-image-derived-from-one-source-newimage-is-the-exception
+PASS	analyze-skeleton-2d-3d-returns-calibrated-branch-length
+PASS	an-analyze-particles-size-range-is-calibrated-unless-pixel-is-present
+PASS	size-in-calibrated-units-becomes-a-pixel-count-compared-as-pixelcount-min
+PASS	pixel-governs-the-size-range-only-the-area-column-stays-calibrated
+PASS	intden-is-calibrated-area-mean-rawintden-is-pixel-count-mean
+
+## 10 Thresholding and binary images (launcher)
+PASS	binary-polarity-comes-from-binary-options-persisted-from-earlier-sessions-unless-set
+
+## 14 Window management (launcher)
+PASS	fiji-started-from-a-command-line-with-macro-keeps-the-toolbar-hidden
+PASS	eval-script-depends-on-the-installation-and-a-build-without-an-engine-returns-and-carries-on
+
+## 15 Headless (launcher)
+PASS	an-unattended-run-s-silence-is-not-success-end-every-run-by-writing-a-marker
+PASS	under-ij-imagej-batch-macro-setoptions-answers-no-dialog-until-the-thread-is-renamed
+PASS	the-fiji-2-18-launcher-s-output-reaches-a-redirect-only-from-bash-and-a-macro-error-exits-0
+PASS	a-headless-process-can-outlive-its-macro-decide-finished-from-the-marker-and-kill-by-process-id
+PASS	exit-message-is-a-deliberate-end-headless-not-a-death
+PASS	under-the-launcher-s-batch-registering-macro-extensions-can-end-the-run
+SKIP	the-adaptivethr-plugin-kills-the-jvm-headless	the adaptiveThr plugin is not installed
+PASS	headless-does-not-write-ij-prefs-txt
+PASS	in-a-headless-jvm-start-net-imagej-main-headless-not-ij-imagej-batch
+PASS	every-launch-reads-every-update-site-turn-the-check-off-for-unattended-runs
+PASS	under-the-launcher-s-batch-a-splash-stays-on-screen-until-another-window-opens-name-the-main-class
+
+## 17 Performance (launcher)
+PASS	running-out-of-memory-aborts-the-macro-on-the-line-that-ran-out
+PASS	open-on-a-zip-holds-the-inflated-file-beside-the-image-about-twice-the-image-at-the-end-of-the-read
+
+## 21 Plugins (launcher)
+PASS	where-a-plugin-lands-in-the-plugins-menu-depends-on-how-it-is-declared
+PASS	ij-plugin-macro-runner-path-in-plugins-config-runs-a-script-as-a-menu-command
+
+359 PASS, 0 FAIL, 3 SKIP
+END

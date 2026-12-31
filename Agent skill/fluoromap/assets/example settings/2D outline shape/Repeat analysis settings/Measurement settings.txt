@@ -1,0 +1,6 @@
+Format=1
+Source=2D outline shape
+MeasuredAgainst=2026-12-29 09:01:01
+Routine.1=Outline shape
+Run.1=Outline shape
+CellMorphology.Columns=Selection_Area_um2;Selection_Perimeter_um;Selection_Aspect_Ratio;Selection_Form_Factor;Selection_Solidity

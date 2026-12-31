@@ -1,0 +1,11 @@
+Format=1
+Source=3D colocalization
+MeasuredAgainst=2026-12-29 09:47:48
+Routine.1=Colocalization 3D
+Run.1=Colocalization 3D
+Colocalization3D.Channels=1;2
+Colocalization3D.Readouts=Selection_Volume_um3_3D:0,0,0;Pearson_Correlation:1,0,0;Pearson_Correlation_above_Thresholds:1,0,0;Fraction_of_Intensity_Colocalized:1,0,0;Fraction_of_Volume_Colocalized:1,0,0;Costes_Threshold:1,0,0
+Colocalization3D.SubtractBackground=0
+Colocalization3D.Mask=
+Colocalization3D.Mask.Channel1=
+Colocalization3D.Mask.Channel2=

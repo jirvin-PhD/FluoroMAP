@@ -1,0 +1,44 @@
+# Copyright (C) 2026 University of Rochester
+# Licensed under the GNU General Public License v3.0 or later; see LICENSE.txt.
+#
+# The Python environment the Cellpose-SAM button runs in on an NVIDIA graphics
+# card under Windows or Linux, beside the CPU's (../Cellpose-SAM), which
+# FluoroMAP builds itself on first use (Shared scripts/Cellpose.groovy, GPU
+# ROUTES) under <home>/.local/share/appose/fluoromap/cellpose-sam-cuda/.
+# Nothing here is in the install but this file and pixi.lock beside it.
+#
+# torch is the CPU's 2.15.0, its CUDA 13.2 build from PyTorch's own index (the
+# only CUDA builds of 2.15.0 are 13.2 and 13.4, and 13.4 has no torchvision).
+# CUDA 13 needs an NVIDIA driver of 580 or later and a card of compute
+# capability 7.5 or more (Turing on), which Cellpose.groovy checks before it
+# installs this. torchvision is 0.29.1, the newest with a CUDA 13.2 build (the
+# CPU's 0.29.2 has none); Cellpose takes only its Python transforms. Every other
+# version is the CPU environment's. pixi.lock pins every file by URL and
+# SHA-256, and FluoroMAP installs with PIXI_LOCKED=true. After changing a pin,
+# solve the lock again here: pixi lock --manifest-path pixi.toml
+
+[workspace]
+name = "fluoromap-cellpose-sam-cuda"
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+appose = "==0.12.0"
+cellpose = "==4.2.1.1"
+torch = { version = "==2.15.0", index = "https://download.pytorch.org/whl/cu132" }
+torchvision = { version = "==0.29.1", index = "https://download.pytorch.org/whl/cu132" }
+numpy = "==2.5.4"
+scipy = "==1.18.1"
+opencv-python-headless = "==5.0.0.93"
+tifffile = "==2026.10.15"
+imagecodecs = "==2026.10.10"
+roifile = "==2026.9.22"
+fastremap = "==1.21.0"
+fill_voids = "==2.1.2"
+segment-anything = "==1.0"
+natsort = "==8.4.0"
+tqdm = "==4.70.1"
+pillow = "==13.0.0"

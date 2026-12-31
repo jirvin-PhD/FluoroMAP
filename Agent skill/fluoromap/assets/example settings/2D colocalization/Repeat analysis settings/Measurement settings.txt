@@ -1,0 +1,11 @@
+Format=1
+Source=2D colocalization
+MeasuredAgainst=2026-12-29 08:34:56
+Routine.1=Colocalization
+Run.1=Colocalization
+Colocalization.Channels=1;2
+Colocalization.Readouts=Selection_Area_um2:1,0,0;Pearson_Correlation:1,0,0;Pearson_Correlation_above_Thresholds:1,0,0;Fraction_of_Intensity_Colocalized:1,0,0;Fraction_of_Area_Colocalized:1,0,0;Costes_Threshold:1,0,0
+Colocalization.SubtractFieldBackground=0
+Colocalization.Mask=
+Colocalization.Mask.Channel1=
+Colocalization.Mask.Channel2=

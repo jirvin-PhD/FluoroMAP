@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- Copyright (C) 2026 University of Rochester
+     Licensed under the GNU General Public License v3.0 or later; see LICENSE.txt. -->
+<!-- Loads one of FluoroMAP's analysis apps in a frame and works it for run_app.py: gives it the files and the
+     settings, waits, and hands back what it wrote and everything it said. -->
+<html><head><meta charset="utf-8"><title>FluoroMAP app runner</title></head>
+<body style="margin:0"><iframe id="frame" style="width:1580px;height:980px;border:0"></iframe>
+<script>
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const post = (to, body) => fetch(to, {method: "POST", body: body});
+let queue = Promise.resolve();
+const say = text => (queue = queue.then(() => post("say", text)));  // in order
+const clean = el => el ? el.innerText.replace(/\s+/g, " ").trim() : "";
+
+async function until(f, seconds) {
+  const end = Date.now() + seconds * 1000;
+  for (;;) {
+    let v = null;
+    try { v = f(); } catch (e) { v = null; }
+    if (v) return v;
+    if (Date.now() > end) return null;
+    await sleep(200);
+  }
+}
+
+// The app's own window, two frames down, once its session has started
+function boot(path) {
+  const frame = document.getElementById("frame");
+  frame.src = path;
+  return until(() => {
+    const w = frame.contentDocument.querySelector("iframe").contentWindow;
+    return w.Shiny.shinyapp.isConnected() ? w : null;
+  }, 300);
+}
+
+// Nothing being worked out for two seconds. The app answers a check of its own every second, in a moment, which does not count
+async function quiet(W, seconds) {
+  const end = Date.now() + seconds * 1000;
+  let since = Date.now(), from = 0;
+  while (Date.now() < end) {
+    const now = Date.now();
+    if (!W.document.documentElement.classList.contains("shiny-busy")) from = 0;
+    else if (!from) from = now;
+    else if (now - from > 400) since = now;
+    if (now - since > 2000) return true;
+    await sleep(50);
+  }
+  return false;
+}
+
+// Every message the app shows, as it shows it: they close by themselves
+function listen(W, heard) {
+  const seen = new WeakSet();
+  const look = () => W.document.querySelectorAll(".shiny-notification-content-text").forEach(n => {
+    const t = clean(n);
+    if (!seen.has(n) && t) { seen.add(n); heard.push(t); say("said      " + t); }
+  });
+  new W.MutationObserver(look).observe(W.document.body, {childList: true, subtree: true});
+}
+
+async function give(W, input, items) {
+  const dt = new W.DataTransfer();
+  for (const it of items) dt.items.add(new W.File([await (await fetch(it.url)).arrayBuffer()], it.name, {type: it.type}));
+  input.files = dt.files;
+  input.dispatchEvent(new W.Event("change", {bubbles: true}));
+}
+
+const csv = (J, i) => ({url: "file/" + i, name: J.files[i], type: "text/csv"});
+
+async function loadMeasurement(W, J) {
+  const D = W.document, rows = () => D.querySelectorAll("#src_container .src-upload-row");
+  for (let i = 0; i < J.files.length; i++) {
+    if (i > 0) { D.getElementById("add_src").click(); if (!await until(() => rows().length > i, 60)) { await say("PROBLEM  the app added no row for " + J.files[i]); return null; } }
+    const row = rows()[i];
+    await give(W, await until(() => row.querySelector('input[type=file]'), 30), [csv(J, i)]);
+    const s = await until(() => { const t = clean(row.querySelector('[id^="src_status_"]')); return /^[✓✗]/.test(t) ? t : null; }, 300);
+    await say("file      " + J.files[i] + ": " + (s || "not read in five minutes"));
+    if (!s || s[0] === "✗") return null;
+  }
+  await quiet(W, 120);
+  const j = clean(D.getElementById("join_status"));
+  if (j) await say("merged    " + j);
+  if (/^Cannot merge/.test(j)) return null;
+  const pick = await until(() => D.getElementById("selected_measurement"), 120);
+  if (!pick) return null;
+  const list = pick.selectize ? Object.values(pick.selectize.options).sort((a, b) => a.$order - b.$order).map(o => o.value) : Array.from(pick.options, o => o.value);
+  return {
+    measurements: list.filter(Boolean),
+    conditions: Array.from(D.querySelectorAll(".condition-source-label"), e => e.textContent.trim().replace(/^Source: /, "")),
+    labels: Array.from(rows(), r => r.querySelector(".src-name-label").textContent.trim())
+  };
+}
+
+async function loadReplicates(W, J, heard) {
+  const D = W.document;
+  await give(W, await until(() => D.getElementById("rep_upload"), 60), J.files.map((f, i) => csv(J, i)));
+  const all = await until(() => D.querySelectorAll('#rep_container [id^="rep_status_"]').length === J.files.length || heard.some(t => /not loaded/.test(t)), 300);
+  await quiet(W, 120);
+  D.querySelectorAll('#rep_container [id^="rep_status_"]').forEach((e, i) => say("file      " + J.files[i] + ": " + clean(e)));
+  if (!all || heard.some(t => /not loaded/.test(t))) return null;
+  const m = clean(D.getElementById("mismatch_warning"));
+  if (m) await say("said      " + m);
+  const ticks = id => Array.from(D.querySelectorAll("#" + id + " input[type=checkbox]"), e => e.value);
+  await until(() => ticks("overall_include_ui").length, 60);
+  return {conditions: ticks("overall_include_ui"), groups: ticks("overall_include_groups_ui")};
+}
+
+// The lines the app leaves on the page about the run it just made
+const NOTES = {measurement: ["rename_note", "math_note", "outlier_info"], replicates: ["outlier_info", "stat_n_warning", "stat_note", "bracket_note"]};
+
+async function run(W, J, i, heard) {
+  const D = W.document;
+  if (J.app === "measurement") {  // the app takes a settings file's date only into an empty field
+    const d = D.getElementById("experiment_date");
+    d.value = J.dates[i];
+    ["input", "change", "blur"].forEach(k => d.dispatchEvent(new W.Event(k, {bubbles: true})));
+    await sleep(1500);
+  }
+  const before = heard.length;
+  await give(W, D.getElementById("json_file"), [{url: "settings/" + i, name: "Settings.json", type: "application/json"}]);
+  await until(() => heard.length > before, 300);
+  await quiet(W, 600);
+  for (const id of NOTES[J.app]) { const t = clean(D.getElementById(id)); if (t) await say("said      " + t); }
+  const link = await until(() => { const l = D.querySelector("#download_ui a.shiny-download-link"); return l && l.getAttribute("href") && !l.classList.contains("disabled") ? l : null; }, 20);
+  if (!link) { await say("PROBLEM  the app offers no results. Its button says: " + clean(D.getElementById("download_ui"))); return; }
+  const z = await W.fetch(link.href, {cache: "no-store"});
+  if (!z.ok) { await say("PROBLEM  the app gave no results file (" + z.status + ")"); return; }
+  await post("zip/" + i, await z.arrayBuffer());
+  await quiet(W, 60);
+}
+
+(async function () {
+  try {
+    const J = await (await fetch("job.json")).json(), heard = [];
+    const W = await boot(J.path);
+    if (!W) { await say("PROBLEM  the app did not start in five minutes"); return; }
+    listen(W, heard);
+    await quiet(W, 120);
+    const found = J.app === "measurement" ? await loadMeasurement(W, J) : await loadReplicates(W, J, heard);
+    if (found) {
+      await say("found     conditions: " + found.conditions.join(", "));
+      if (found.groups) await say("found     groups: " + found.groups.join(", "));
+      if (found.measurements) await say("found     measurements: " + found.measurements.join(", "));
+      await post("found", JSON.stringify(found));
+      for (let i = 0; i < J.dates.length; i++) { if (J.dates.length > 1) await say("---- settings file " + (i + 1)); await run(W, J, i, heard); }
+    }
+  } catch (e) {
+    await say("PROBLEM  " + e);
+  } finally {
+    await queue;
+    await post("done", "");
+  }
+})();
+</script></body></html>
